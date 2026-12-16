@@ -1,0 +1,22 @@
+{
+  "id": "matching-pennies-pairwise-shared-dice",
+  "title": "Matching pennies with pairwise shared dice: the value for an odd number of players",
+  "statement": "Let $n\\ge 2$. For each pair $\\{i,j\\}\\subseteq\\{1,\\ldots,n\\}$ let $u_{ij}$ be an independent uniform random variable on $[0,1]$ (a die), seen only by players $i$ and $j$. Player $i$ chooses a measurable function $f_i:[0,1]^{n-1}\\to[0,1]$ of the $n-1$ dice they see, and says Heads with probability $f_i$, otherwise Tails (given the dice, the players randomise independently). The Devil, who knows the functions but not the dice, names Heads or Tails, and the team wins if all $n$ players say what the Devil named. The value of the game is\n$$v_n=\\sup_{f_1,\\ldots,f_n}\\min\\Big(\\mathbb{E}\\prod_{i=1}^n f_i,\\ \\mathbb{E}\\prod_{i=1}^n(1-f_i)\\Big).$$\n\nDetermine $v_n$ for odd $n\\ge 5$. In particular, with $m=(n-3)/2$, is it true that\n$$v_n=\\max_{a,p\\in[0,1]}\\min\\big((1-a)^3p^m,\\ (3a^2-2a^3)(1-p)^m\\big)$$\nfor every odd $n\\ge 5$?\n\nThe right-hand side is attained by one group of three and $m$ pairs: each player of the group says Tails if at least one of the two dice shared inside the group is below $a$, and each pair uses its common die to say Heads together with probability $p$. All other dice are ignored.",
+  "why_open": "Brice, Henzinger and Thejaswini (LICS 2026) introduced this game, solved $n=3$ with value $\\beta\\approx 0.2781$, and conjectured (Conjecture 32 on arXiv, 36 in the LICS version) that $v_n=2^{-n/2}$ for even $n$ and $v_n=2^{-(n-3)/2}\\beta$ for odd $n$, reporting a check for $n\\le 7$.\n\nDisclosure by the proposer: we have short arguments, found with AI help (Claude) and not yet refereed or formalised, for the following. (1) The even case holds: by Finner's inequality $xy\\le\\prod_i(p_i(1-p_i))^{1/2}\\le 2^{-n}$, where $x,y$ are the two expectations and $p_i=\\mathbb{E}f_i$. (2) The odd formula is slightly too small for every odd $n\\ge 5$. For $n=5$, the strategy above with $a=44/125$ and $p=555632/1087073$ has value $295285625712/2123189453125\\approx 0.139076$, more than $\\beta/2\\approx 0.139033$ (checked in exact arithmetic).\n\nSo the question left open is the true value for odd $n$, and this is what we propose. The same Finner argument gives only $v_n\\le 2^{-n/2}$. A random-start numerical search for $n=5$ found nothing better than the formula above, which is evidence and not a proof. We found no later work on the conjecture.",
+  "references": [
+    "https://arxiv.org/abs/2601.18303",
+    "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.LICS.2026.23"
+  ],
+  "fields": [
+    "Probability",
+    "Game Theory & Economics",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Léonard Brice",
+    "Thomas A. Henzinger",
+    "K. S. Thejaswini"
+  ],
+  "year": 2026,
+  "proposer": "cole-dav"
+}
